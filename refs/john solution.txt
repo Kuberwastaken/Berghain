@@ -1,0 +1,64 @@
+John
+@haskallcurry
+I recently played a coding/math challenge by @ListenLabs
+ and briefly placed top #2 on the global leaderboard. Here's how I did it:
+Image
+10:56 PM · Sep 17, 2025
+·
+41
+ Views
+Kuber
+
+John
+@haskallcurry
+·
+Sep 17
+First the setup. You write code that acts as a bouncer at a nightclub. The bouncer must fill the nightclub with 1000 people, with min. quotas on certain traits. The goal is to reject as few people as possible. The trait distribution and the quotas are fixed for the 3 scenarios.
+Image
+John
+@haskallcurry
+·
+Sep 17
+This means that you must come up decision rule. Given the probability distribution of traits, the quotas and the state of the nightclub (how many people are in and how many of each trait), which trait combinations are you going to let in?
+John
+@haskallcurry
+·
+Sep 17
+For the first scenario where there are only two traits, you can solve this exactly with dynamic programming on the expected number of rejections (the DP table will be around a gigabyte).
+
+This is great because it's already optimal in terms of the expected number of rejections.
+ai slop
+John
+@haskallcurry
+·
+Sep 17
+For scenario 2 and scenario 3, there are 4 and 6 traits respectively, so the table is not going to fit in memory.
+
+Instead I turned to the continuous form: as the number of people gets large, only the relative ratios between the numbers matter, and you get this diffeq:
+Image
+Expected number of rejections per remaining slots for scenario 1 where y1 and y2 are the number of people with trait 1 still required and number people with trait 2 still required, divided by the number of slots required. The probability distribution of traits is the one used in scenario 1.
+See previous for y1 and y2. Color is index of the optimal policy (0 = accept all, 1= accept only ppl with trait y1, 2 = accept only people with trait y2 and 3 = accept only people with both traits. Red line is a real game I played -- note how the line starts smooth and then becomes more discretized as the number of remaining slots decreases.
+John
+@haskallcurry
+·
+Sep 17
+In the end, instead of numerically solving the differential equation, I just used the dynamic programming approach but with smaller numbers, so that it fits in memory. I can then use the scale invariance property to sample strategies.
+Image
+John
+@haskallcurry
+·
+Sep 17
+So then, having found an expected-value optimal strategy for all 3 scenarios I quickly got to spot number two.
+
+Unfortunately there's a luck component. You are granted 10 games every 15mins. I literally couldn't have gotten spot #1 no matter how I played my games.
+John
+@haskallcurry
+·
+Sep 17
+That's another fun little puzzle. Given a list of the people who arrive at the nightclub, what is the best possible score you could have obtained with perfect foresight?
+
+I imagine it's NP-hard, but there's a very nice pseudo polynomial time (on prod of # of traits) recursive form for the decision problem version (can we do it with this group of people). 
+
+You can then add optimizations on top of this to trim the runtime down.
+it's sloppy but it's correct :) This is mainly some optimizations. For the core recursive form, see the end of the function on the second picture.
+There at the end the branches A and B are the core recursive form, where we cannot use any safe heuristics to make our choice. This is where the exponential runtime ultimately comes from.

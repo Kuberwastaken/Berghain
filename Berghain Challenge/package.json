@@ -1,0 +1,10 @@
+{
+  "name": "berghain-challenge-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local UI + proxy for Berghain Challenge API",
+  "scripts": {
+    "proxy": "node proxy.js"
+  },
+  "engines": {"node": ">=16"}
+}

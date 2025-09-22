@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Berghain Challenge - Manual Play (40% Empty Accept)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    .layout {display:grid;grid-template-columns:280px 1fr 340px;gap:1rem;align-items:start;padding:1rem;}
+    @media(max-width:1100px){.layout{grid-template-columns:1fr;}}
+    .side, .main, .right {display:flex;flex-direction:column;gap:1rem;}
+    .log-box {background:var(--panel);border:1px solid #242a35;border-radius:var(--radius);padding:.75rem;max-height:260px;overflow:auto;font-size:.55rem;font-family:var(--mono);}
+    .mini {display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.4rem;margin-top:.5rem;}
+    .kmap {font-size:.55rem;opacity:.7;margin-top:.25rem;}
+    .pill-btn {font-size:.55rem;padding:.45rem .7rem;border-radius:999px;background:#1c2028;border:1px solid #2a3140;cursor:pointer;}
+    .pill-btn.active {background:#243044;color:var(--accent-glow);}
+    .stats-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem;}
+    .stat-card {background:#15181f;border:1px solid #262d38;padding:.5rem .6rem;border-radius:8px;font-size:.55rem;}
+    .ratio {font-weight:600;}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">🎛️</div><h1>Berghain Challenge <span class="tag">manual 40%</span></h1></div>
+    <div class="config glass">
+      <label class="field">Scenario
+        <select id="scenarioSel"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
+      </label>
+      <button id="startBtn" class="primary">Start</button>
+      <button id="resetBtn" class="secondary" disabled>Reset</button>
+      <span id="gameStatus" class="status-bar"></span>
+    </div>
+  </header>
+  <div class="layout">
+    <div class="side">
+      <div class="panel">
+        <h2>Constraints</h2>
+        <table class="data" id="constraintsTbl"><thead><tr><th>Attr</th><th>Min</th><th>Have</th><th>Need</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="panel">
+        <h2>Progress</h2>
+        <div id="progressWrap"></div>
+        <canvas id="constraintsChart" height="140" style="margin-top:.75rem"></canvas>
+      </div>
+    </div>
+    <div class="main">
+      <div class="panel focus">
+        <h2>Current Person <span id="suggestionBadge" class="badge" style="margin-left:.5rem"></span></h2>
+        <div id="personBox" class="attr-pills"></div>
+        <div class="decision-buttons">
+          <button id="acceptBtn" class="success" disabled>Accept (Enter)</button>
+          <button id="rejectBtn" class="danger" disabled>Reject (Backspace)</button>
+          <button id="skipBtn" class="secondary" disabled>Skip (S)</button>
+          <span id="phaseBadge" class="badge"></span>
+          <label style="margin-left:1rem;font-size:.7rem"><input type="checkbox" id="autoAllToggle" style="vertical-align:middle;margin-right:.3em">Auto All</label>
+          <label style="margin-left:1rem;font-size:.7rem"><input type="checkbox" id="selectiveToggle" style="vertical-align:middle;margin-right:.3em">Selective</label>
+        </div>
+        <div class="kmap">Keys: Enter=A | Backspace=R | S=Skip | N=New | L=Log toggle</div>
+      </div>
+      <div class="panel">
+        <h2>Overview</h2>
+        <div id="overviewMetrics" style="font-size:.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem"></div>
+        <canvas id="capacityChart" height="110" style="margin-top:.75rem"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Manual Notes</h2>
+        <textarea id="notes" style="width:100%;min-height:120px;background:#15181f;border:1px solid #262d38;color:var(--text);padding:.6rem;border-radius:8px;font-size:.65rem;resize:vertical;font-family:var(--mono);"></textarea>
+      </div>
+      <div class="panel">
+        <h2>Event Log <button id="toggleLog" class="pill-btn" data-open="1">Hide</button></h2>
+        <div id="logBox" class="log-box"></div>
+        <button id="exportBtn" class="secondary" disabled>Export JSON</button>
+      </div>
+    </div>
+    <div class="right">
+      <div class="panel">
+        <h2>Stats</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+      <div class="panel">
+        <h2>Strategy Aids</h2>
+        <div style="font-size:.55rem;line-height:1.3">
+          <strong>Heuristics (40% Empty Accept):</strong><br/>
+          • Accept ultra-rare (creative) when deficit > 0<br/>
+          • Accept ~40% of people with no attributes<br/>
+          • Crisis when any deficit ratio > 0.6<br/>
+          • Late game: fill exact remaining minima
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><small>Manual Play 40% | Player ID fixed: 7e128072-91d2-440a-896b-df5724505841</small></footer>
+  <script src="src/manual_play_70.js"></script>
+</body>
+</html>

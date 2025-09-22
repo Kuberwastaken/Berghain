@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Berghain Challenge UI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🕶️</div>
+      <h1>Berghain Challenge <span class="tag">solo</span></h1>
+    </div>
+    <div class="config glass">
+      <label class="field">Scenario
+        <select id="scenario">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+      <button id="newGameBtn" class="primary">New Game</button>
+      <label class="switch" title="Auto-play heuristic">
+        <input type="checkbox" id="autoPlayToggle" />
+        <span>Auto</span>
+      </label>
+      <button id="exportLogBtn" disabled class="secondary">Log</button>
+    </div>
+    <div id="statusBar" class="status-bar"></div>
+  </header>
+  <main>
+    <section id="constraintsSection" class="panel">
+      <h2>Constraints</h2>
+      <table id="constraintsTable" class="data"><thead><tr><th>Attribute</th><th>Min</th><th>Have</th><th>Need</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section id="statsSection" class="panel">
+      <h2>Attribute Stats</h2>
+      <div class="stats-columns">
+        <div>
+          <h3>Relative Frequencies</h3>
+          <div id="freqBox" class="scroll-x">
+            <table id="freqTable" class="data">
+              <thead><tr><th>Attribute</th><th>Frequency</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Correlations</h3>
+          <div id="corrBox" class="scroll-x">
+            <div id="correlationsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="winProbSection" class="panel">
+      <h2>Win Probability</h2>
+      <div id="winBox" class="win-probability"></div>
+    </section>
+    <section id="decisionSection" class="panel focus">
+      <h2>Next Person</h2>
+      <div id="personAttributes" class="attr-pills"></div>
+      <div class="decision-buttons">
+        <button id="acceptBtn" disabled class="success">Accept ⏎</button>
+        <button id="rejectBtn" disabled class="danger">Reject ⌫</button>
+        <span id="suggestion" class="badge"></span>
+      </div>
+    </section>
+    <section id="progressSection" class="panel">
+      <h2>Progress</h2>
+      <div id="progressBars" class="bars"></div>
+    </section>
+  </main>
+  <footer>
+    <small>Keys: A/Enter accept • R/Backspace reject • N new game • Space auto toggle. Player fixed: 7e128072-91d2-440a-896b-df5724505841</small>
+  </footer>
+  <script src="src/app.js"></script>
+</body>
+</html>
